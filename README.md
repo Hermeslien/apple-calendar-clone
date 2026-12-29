@@ -46,6 +46,18 @@ SQLite（`events`、`todos`、`countdowns`、`reminders` 四張表）。
 
 ## 安裝與執行
 
+### 最簡單：用 Muse 一句話
+
+有 [Muse](https://muse.ai) 的話，不用下載、不用編譯，
+直接跟你的 Muse 說：
+
+> 把 github.com/Hermeslien/apple-calendar-clone 匯入成 Space 執行
+
+Muse 會自己下載、安裝並跑起來，資料庫與主畫面小工具都包含。
+這是本專案原本的執行方式（Muse TypeScript Space）。
+
+### 手動建置（給開發者）
+
 需求：[Bun](https://bun.sh) 1.3 以上。
 
 ```bash
@@ -63,7 +75,8 @@ server actions、SQLite 資料庫與小工具由 Muse Space runtime
 （`@hatch/space-sdk`）提供；該 SDK 目前不在公開 npm 上，`package.json`
 裡的 `file:` 路徑指向本機 SDK。因此：
 
-- **在 Muse 裡**：把本倉庫作為 Space 匯入即可直接執行（含資料庫與小工具）。
+- **在 Muse 裡**：照上面一句話指令匯入即可直接執行（含資料庫與小工具），
+  不需要自己 clone 或編譯。
 - **獨立部署**：介面與農曆邏輯（`client/`、`lunar.ts`）可直接重用；
   資料層需把 `client/src/api.ts` 與 `server/src/actions.ts` 換成你自己的
   後端（例如任何提供相同 action 介面的 HTTP API + SQLite/Postgres）。
