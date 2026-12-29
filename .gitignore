@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.bun-cache/
+
+# Build output
+dist/
+client/dist/
+server/dist/
+.space-build/
+.space-build-*/
+*.tsbuildinfo
+*.tsbuildinfo.*
+
+# Local data — never commit personal calendar data
+*.db
+*.db-shm
+*.db-wal
+blobs/
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Tooling / audit artifacts
+.harness/
+audits/
+.DS_Store

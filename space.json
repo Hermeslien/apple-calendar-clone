@@ -1,0 +1,20 @@
+{
+  "description": "An Apple Calendar–style calendar with day, week, month, and year views, To Do, countdowns, reminders, and a home-screen widget.",
+  "entry": "client/dist/index.html",
+  "name": "日曆",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "apple-calendar-clone",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ],
+  "widgets": [
+    {
+      "id": "today",
+      "name": "日曆",
+      "refreshMinutes": 15
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+}
+
+/* Apple system colors (iOS Calendar / Reminders), light + dark. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --grouped-bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-white: #ffffff;
+  --secondary-surface: #f2f2f7;
+  --tertiary-surface: #e5e5ea;
+  --text: #000000;
+  --dim: #6e6e73;
+  --faint: #aeaeb2;
+  --border: #c6c6c8;
+  --hairline: rgba(60, 60, 67, 0.18);
+  --accent: #d92c20;
+  --accent-bright: #ff3b30;
+  --accent-soft: rgba(255, 59, 48, 0.12);
+  --on-accent: #ffffff;
+  --todo: #c93400;
+  --todo-bright: #ff9500;
+  --todo-soft: rgba(255, 149, 0, 0.14);
+  --countdown: #8944ab;
+  --countdown-bright: #af52de;
+  --countdown-soft: rgba(175, 82, 222, 0.13);
+  --reminder: #0066cc;
+  --reminder-bright: #007aff;
+  --reminder-soft: rgba(0, 122, 255, 0.12);
+  --green: #248a3d;
+  --green-bright: #34c759;
+  --selected-day: #e5e5ea;
+  --chip-bg: #c9e9fd;
+  --chip-text: #0a5a94;
+  --chip-star: #1293e8;
+  --segmented-bg: rgba(118, 118, 128, 0.12);
+  --segmented-thumb: #ffffff;
+  --search-bg: rgba(118, 118, 128, 0.12);
+  --tabbar-bg: rgba(249, 249, 249, 0.82);
+  --navbar-bg: rgba(255, 255, 255, 0.82);
+  --radius: 10px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--secondary-surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --grouped-bg: #000000;
+    --surface: #1c1c1e;
+    --surface-white: #1c1c1e;
+    --secondary-surface: #1c1c1e;
+    --tertiary-surface: #2c2c2e;
+    --text: #ffffff;
+    --dim: #98989f;
+    --faint: #636366;
+    --border: #38383a;
+    --hairline: rgba(84, 84, 88, 0.65);
+    --accent: #ff453a;
+    --accent-bright: #ff453a;
+    --accent-soft: rgba(255, 69, 58, 0.22);
+    --todo: #ff9f0a;
+    --todo-bright: #ff9f0a;
+    --todo-soft: rgba(255, 159, 10, 0.2);
+    --countdown: #bf5af2;
+    --countdown-bright: #bf5af2;
+    --countdown-soft: rgba(191, 90, 242, 0.22);
+    --reminder: #0a84ff;
+    --reminder-bright: #0a84ff;
+    --reminder-soft: rgba(10, 132, 255, 0.22);
+    --green: #30d158;
+    --green-bright: #30d158;
+    --selected-day: #3a3a3c;
+    --chip-bg: rgba(10, 132, 255, 0.3);
+    --chip-text: #8ecfff;
+    --chip-star: #0a84ff;
+    --segmented-bg: rgba(118, 118, 128, 0.24);
+    --segmented-thumb: #636366;
+    --search-bg: rgba(118, 118, 128, 0.24);
+    --tabbar-bg: rgba(22, 22, 22, 0.82);
+    --navbar-bg: rgba(0, 0, 0, 0.82);
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+.hairline-b {
+  border-bottom: 0.5px solid var(--hairline);
+}
+.hairline-t {
+  border-top: 0.5px solid var(--hairline);
+}
+
+.ios-group {
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ios-group > * + * {
+  border-top: 0.5px solid var(--hairline);
+}
+
+.ios-segmented {
+  background: var(--segmented-bg);
+  border-radius: 9px;
+  padding: 2px;
+}
+.ios-segmented-thumb {
+  background: var(--segmented-thumb);
+  border-radius: 7px;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12),
+    0 3px 1px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes ios-sheet-up {
+  from {
+    transform: translateY(48px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.ios-sheet {
+  animation: ios-sheet-up 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes ios-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ios-fade {
+  animation: ios-fade-in 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-sheet,
+  .ios-fade {
+    animation: none;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  input[type="date"],
+  input[type="time"] {
+    font-family: var(--font-sans);
+  }
+}
